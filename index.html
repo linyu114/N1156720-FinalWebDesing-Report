@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多媒體技術整合平台</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="header" data-title="多媒體技術整合平台" data-home="true"></div>
+
+      <div class="carousel">
+        <a href="pages/page02_music.html" class="slide active">
+          <img src="images/index/slide1.jpg" alt="獨立黑膠唱片行" />
+          <div class="slide-text">獨立黑膠唱片行</div>
+        </a>
+
+        <a href="pages/page03_gallery.html" class="slide">
+          <img src="images/index/slide2.jpg" alt="野生動物攝影展" />
+          <div class="slide-text">野生動物攝影展</div>
+        </a>
+
+        <a href="pages/page05_cinema.html" class="slide">
+          <img src="images/index/slide3.jpg" alt="院線電影預告放映廳" />
+          <div class="slide-text">院線電影預告放映廳</div>
+        </a>
+
+        <a href="pages/page07_travel.html" class="slide">
+          <img src="images/index/slide4.jpg" alt="台灣縣市景點互動地圖" />
+          <div class="slide-text">台灣縣市景點互動地圖</div>
+        </a>
+
+        <a href="pages/page11_food.html" class="slide">
+          <img src="images/index/slide5.jpg" alt="北商周邊美食一覽" />
+          <div class="slide-text">北商周邊美食一覽</div>
+        </a>
+
+        <button class="prev" onclick="change(-1)">&lt;</button>
+        <button class="next" onclick="change(1)">&gt;</button>
+
+        <div class="dots">
+          <span class="dot active" onclick="show(0)"></span>
+          <span class="dot" onclick="show(1)"></span>
+          <span class="dot" onclick="show(2)"></span>
+          <span class="dot" onclick="show(3)"></span>
+          <span class="dot" onclick="show(4)"></span>
+        </div>
+      </div>
+
+      <div class="menu-row">
+        <a href="pages/page02_music.html" class="menu-btn">
+          <b>music</b>
+          <small>獨立黑膠唱片行</small>
+        </a>
+        <a href="pages/page03_gallery.html" class="menu-btn">
+          <b>photo</b>
+          <small>野生動物攝影展</small>
+        </a>
+        <a href="pages/page04_tech.html" class="menu-btn">
+          <b>3C</b>
+          <small>旗艦手機規格對比</small>
+        </a>
+        <a href="pages/page05_cinema.html" class="menu-btn">
+          <b>movie</b>
+          <small>電影預告放映廳</small>
+        </a>
+      </div>
+
+      <div class="menu-row">
+        <a href="pages/page06_fitness.html" class="menu-btn">
+          <b>fitness</b>
+          <small>北商重訓室預約</small>
+        </a>
+        <a href="pages/page07_travel.html" class="menu-btn">
+          <b>travel</b>
+          <small>台灣景點互動地圖</small>
+        </a>
+        <a href="pages/page08_finance.html" class="menu-btn">
+          <b>finance</b>
+          <small>外幣換匯試算機</small>
+        </a>
+        <a href="pages/page09_faq.html" class="menu-btn">
+          <b>server</b>
+          <small>北商資管常見 QA</small>
+        </a>
+      </div>
+
+      <div class="menu-row">
+        <a href="pages/page10_game.html" class="menu-btn">
+          <b>game</b>
+          <small>復古語音井字棋</small>
+        </a>
+        <a href="pages/page11_food.html" class="menu-btn">
+          <b>food</b>
+          <small>北商周邊美食一覽</small>
+        </a>
+        <a href="pages/page12_resume.html" class="menu-btn">
+          <b>resume</b>
+          <small>作者與專案統計</small>
+        </a>
+      </div>
+
+      <div id="footer"></div>
+    </div>
+
+    <script src="js/base.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+
+</html>
