@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>獨立黑膠唱片行</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/page02.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="header" data-title="獨立黑膠唱片行 (music)"></div>
+
+      <!--主內容：左側黑膠唱盤 + 右側歌單-->
+      <div class="music-layout">
+        <div class="player-box">
+          <div class="turntable">
+            <div class="vinyl" id="vinyl">
+              <div class="vinyl-blank"></div>
+              <img src="../images/page02/cover1.jpg" alt="專輯封面" class="vinyl-cover" id="vinyl-cover" />
+              <div class="vinyl-hole"></div>
+            </div>
+            <div class="tonearm" id="tonearm"></div>
+          </div>
+
+          <div class="song-title" id="song-title">黃乙玲 - 人生的歌</div>
+
+          <!--進度條-->
+          <div class="progress-row">
+            <span id="cur-time">00:00</span>
+            <input type="range" id="progress-bar" value="0" min="0" max="100" oninput="seekSong(this.value)" />
+            <span id="dur-time">00:00</span>
+          </div>
+
+          <!--控制按鈕-->
+          <div class="controls">
+            <button onclick="prevSong()">上一首</button>
+            <button id="play-btn" onclick="togglePlay()">播放</button>
+            <button onclick="nextSong()">下一首</button>
+          </div>
+
+          <!--音量與自訂封面-->
+          <div class="volume-row">
+            音量：
+            <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="changeVolume(this.value)" />
+          </div>
+          <div class="cover-row">
+            <label class="cover-btn">
+              自訂此歌封面
+              <input type="file" accept="image/*" onchange="changeCustomCover(this)" hidden />
+            </label>
+            <button class="cover-clear-btn" onclick="clearCustomCover()">移除封面</button>
+          </div>
+
+          <!--隱藏原生 audio 元素-->
+          <audio id="audio-player"></audio>
+        </div>
+
+        <!--右側播放清單與新增歌曲-->
+        <div class="playlist-box">
+          <div class="playlist-title">
+            播放清單（點擊切歌）
+            <button class="clear-list-btn" onclick="clearAddedSongs()">重設歌單</button>
+          </div>
+          <div id="song-list">
+            <div class="song-item active" onclick="loadSong(0, true)">1. 黃乙玲 - 人生的歌</div>
+            <div class="song-item" onclick="loadSong(1, true)">2. 李聖傑 - 痴心絕對</div>
+            <div class="song-item" onclick="loadSong(2, true)">3. 伍佰 - 無聲的所在</div>
+          </div>
+
+          <!--統一入口：點擊「匯入音樂」後再選擇本機匯入或 Python 抓取-->
+          <div class="add-box">
+            <button class="import-main-btn" id="import-main-btn" onclick="toggleImportMenu()">＋ 匯入音樂</button>
+
+            <div class="import-menu" id="import-menu">
+              <div class="import-tabs">
+                <button class="import-tab" id="tab-local" onclick="chooseImport('local')">本機匯入</button>
+                <button class="import-tab" id="tab-python" onclick="chooseImport('python')">Python 抓取</button>
+              </div>
+
+              <!--本機匯入面板-->
+              <div class="local-panel" id="local-panel">
+                <p class="local-tip">選擇電腦中的 MP3 / WAV（免後端、重整自動記憶）</p>
+                <input type="file" id="local-file" accept="audio/*" onchange="addLocalSong(this)" />
+              </div>
+
+              <!--Python 抓取面板-->
+              <div class="yt-panel" id="yt-panel">
+                <div class="yt-check" id="yt-check">正在檢查本機 Python 抓歌服務...</div>
+                <div class="yt-setup" id="yt-setup">
+                  尚未啟動本機服務！<br />
+                  Windows 請雙擊 <b>start_media_server.bat</b>；Mac 請於終端機執行 <b>bash start_media_server_mac.command</b>（會自動檢查並經您同意安裝 Python / yt-dlp / ffmpeg）。<br />
+                  <button class="yt-retry-btn" onclick="checkPythonServer()">安裝 / 啟動好了，重新偵測</button>
+                </div>
+
+                <div class="yt-form" id="yt-form">
+                  <input type="text" id="yt-url" class="yt-input" placeholder="貼上 YouTube 網址..." oninput="onYtUrlInput()" />
+
+                  <div class="yt-mode">
+                    <label><input type="radio" name="yt-mode" value="full" onclick="toggleRange(false)" /> 抓整段</label>
+                    <label><input type="radio" name="yt-mode" value="range" checked onclick="toggleRange(true)" /> 指定時間</label>
+                  </div>
+
+                  <div class="yt-range" id="yt-range">
+                    從 <input type="text" id="yt-start" value="0:00" /> 到 <input type="text" id="yt-end" value="0:30" />
+                  </div>
+
+                  <button class="yt-btn" id="yt-btn" onclick="downloadYoutube()">自動下載並匯入歌單</button>
+                  <div class="yt-progress-wrap" id="yt-progress-wrap">
+                    <div class="yt-progress-track">
+                      <div class="yt-progress-fill" id="yt-progress-fill"></div>
+                    </div>
+                    <span class="yt-progress-pct" id="yt-progress-pct">0%</span>
+                  </div>
+                  <div class="yt-status" id="yt-status"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer"></div>
+    </div>
+
+    <script src="../js/base.js"></script>
+    <script src="../js/page02.js"></script>
+  </body>
+
+</html>
