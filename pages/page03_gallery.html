@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>野生動物攝影展</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/page03.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div id="header" data-title="野生動物攝影展 (photo)"></div>
+
+    <p class="gallery-tip">點擊任意照片即可開啟燈箱放大檢視</p>
+
+    <!--照片-->
+    <div class="masonry">
+      <div class="photo-card" onclick="openLightbox(0)">
+        <img src="../images/page03/animal1.jpg" alt="台灣黑熊" />
+        <div class="photo-caption">台灣黑熊</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(1)">
+        <img src="../images/page03/animal2.jpg" alt="石虎" />
+        <div class="photo-caption">石虎</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(2)">
+        <img src="../images/page03/animal3.jpg" alt="台灣穿山甲" />
+        <div class="photo-caption">台灣穿山甲</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(3)">
+        <img src="../images/page03/animal4.jpg" alt="台灣藍鵲" />
+        <div class="photo-caption">台灣藍鵲</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(4)">
+        <img src="../images/page03/animal5.jpg" alt="台灣獼猴" />
+        <div class="photo-caption">台灣獼猴</div>
+      </div>
+
+      <div class="photo-card" onclick="openLightbox(5)">
+        <img src="../images/page03/animal6.jpg" alt="台灣梅花鹿" />
+        <div class="photo-caption">台灣梅花鹿</div>
+      </div>
+    </div>
+
+    <!--放大彈出效果(燈箱 + 動物介紹)-->
+    <div class="lightbox" id="lightbox">
+      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+      <div class="lightbox-card">
+        <img src="" alt="大圖預覽" class="lightbox-img" id="lightbox-img" />
+        <div class="lightbox-text" id="lightbox-text"></div>
+        <div class="lightbox-tag" id="lightbox-tag"></div>
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+        <div class="lightbox-nav">
+          <button onclick="movePhoto(-1)">&lt; 上一張</button>
+          <button onclick="closeLightbox()">關閉</button>
+          <button onclick="movePhoto(1)">下一張 &gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+  </div>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/page03.js"></script>
+</body>
+
+</html>
