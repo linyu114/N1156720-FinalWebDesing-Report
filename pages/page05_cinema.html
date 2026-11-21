@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>院線電影預告放映廳</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/page05.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div id="header" data-title="院線電影預告放映廳 (movie)"></div>
+
+      <!--主內容：左側劇院播放器+右側片單-->
+      <div class="cinema-layout">
+        <div class="video-area">
+          <div class="video-screen">
+            <video id="movie-player" onclick="toggleVideo()"></video>
+            <!--影片控制列-->
+            <div class="video-controls">
+              <button id="v-play-btn" onclick="toggleVideo()">播放</button>
+              <input type="range" class="video-progress" id="v-progress" value="0" min="0" max="100" oninput="seekVideo(this.value)" />
+              <span id="v-time">00:00 / 00:00</span>
+              <input type="range" class="video-vol" min="0" max="1" step="0.1" value="0.8" oninput="setVideoVolume(this.value)" />
+              <button onclick="fullScreenVideo()">全螢幕</button>
+            </div>
+          </div>
+
+          <div class="movie-info">
+            <h3 id="movie-title">沙丘第三部</h3>
+            <p id="movie-desc"></p>
+          </div>
+        </div>
+
+        <!--右側選片清單與匯入影片-->
+        <div class="movie-list">
+          <div class="movie-list-title">
+            選片清單（點擊切換）
+            <button class="clear-list-btn" onclick="clearAddedMovies()">重設片單</button>
+          </div>
+          <div id="movie-items">
+            <div class="movie-item active" onclick="selectMovie(0, true)">
+              <img src="../images/page05/movie1.jpg" alt="沙丘第三部" />
+              <span>沙丘第三部</span>
+            </div>
+            <div class="movie-item" onclick="selectMovie(1, true)">
+              <img src="../images/page05/movie2.jpg" alt="高寮大劫" />
+              <span>高寮大劫</span>
+            </div>
+            <div class="movie-item" onclick="selectMovie(2, true)">
+              <img src="../images/page05/movie3.jpg" alt="復仇者聯盟5：末日崛起" />
+              <span>復仇者聯盟5：末日崛起</span>
+            </div>
+          </div>
+
+          <!--統一入口：點擊「匯入影片」後再選擇本機匯入或 Python 抓取-->
+          <div class="add-box">
+            <button class="import-main-btn" id="import-main-btn" onclick="toggleImportMenu()">＋ 匯入影片</button>
+
+            <div class="import-menu" id="import-menu">
+              <div class="import-tabs">
+                <button class="import-tab" id="tab-local" onclick="chooseImport('local')">本機匯入</button>
+                <button class="import-tab" id="tab-python" onclick="chooseImport('python')">Python 抓取</button>
+              </div>
+
+              <!--本機匯入面板-->
+              <div class="local-panel" id="local-panel">
+                <p class="local-tip">選擇電腦中的 MP4 / WebM（免後端、重整自動記憶）</p>
+                <input type="file" id="local-video" accept="video/*" onchange="addLocalMovie(this)" />
+              </div>
+
+              <!--Python 抓取面板-->
+              <div class="yt-panel" id="yt-panel">
+                <div class="yt-check" id="yt-check">正在檢查本機 Python 服務...</div>
+                <div class="yt-setup" id="yt-setup">
+                  尚未啟動本機服務！<br />
+                  Windows 請雙擊 <b>start_media_server.bat</b>；Mac 請於終端機執行 <b>bash start_media_server_mac.command</b>。<br />
+                  <button class="yt-retry-btn" onclick="checkPythonServer()">安裝 / 啟動好了，重新偵測</button>
+                </div>
+
+                <div class="yt-form" id="yt-form">
+                  <input type="text" id="yt-url" class="yt-input" placeholder="貼上 YouTube 網址..." oninput="onYtUrlInput()" />
+
+                  <div class="yt-mode">
+                    <label><input type="radio" name="yt-mode" value="full" onclick="toggleRange(false)" /> 抓整段</label>
+                    <label><input type="radio" name="yt-mode" value="range" checked onclick="toggleRange(true)" /> 指定時間</label>
+                  </div>
+
+                  <div class="yt-range" id="yt-range">
+                    從 <input type="text" id="yt-start" value="0:00" /> 到 <input type="text" id="yt-end" value="0:30" />
+                  </div>
+
+                  <button class="yt-btn" id="yt-btn" onclick="downloadYoutubeVideo()">自動下載並匯入片單</button>
+                  <div class="yt-progress-wrap" id="yt-progress-wrap">
+                    <div class="yt-progress-track">
+                      <div class="yt-progress-fill" id="yt-progress-fill"></div>
+                    </div>
+                    <span class="yt-progress-pct" id="yt-progress-pct">0%</span>
+                  </div>
+                  <div class="yt-status" id="yt-status"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="footer"></div>
+    </div>
+
+    <script src="../js/base.js"></script>
+    <script src="../js/page05.js"></script>
+  </body>
+
+</html>
