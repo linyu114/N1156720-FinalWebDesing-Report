@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北商重訓室預約登記</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/page06.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div id="header" data-title="北商重量訓練室預約登記 (fitness)"></div>
+
+    <!--主內容：左側介紹+右側登記-->
+    <div class="fitness-layout">
+      <div class="info-box">
+        <img src="../images/page06/gym.jpg" alt="北商重量訓練室" />
+        <h3>臺北商業大學 重量訓練室</h3>
+        <p><b>地理位置：</b>學生活動中心 B1</p>
+        <p><b>場館設備：</b>含冷氣空調、重訓器材（容納約 35-40 人）</p>
+        <p><b>開放時間（週一至週五）：</b><br />
+          上午 08:00~12:00｜下午 13:00~17:00<br />
+          晚間 18:00~22:00（寒暑假週一至週四 12:00~14:00）
+        </p>
+        <p><b>洽詢電話：</b>(02) 3322-2777 #6177</p>
+        <p class="gym-note">※ 本場所僅限本校教職員生（須持有效證件）登記使用，遇國定假日休館。</p>
+      </div>
+
+      <div class="form-box">
+        <h3>教職員生使用登記表單</h3>
+        <form onsubmit="submitBooking(event)" onreset="clearBooking()">
+          <div class="form-row">
+            <label for="f-name">姓名：</label>
+            <input type="text" id="f-name" required placeholder="請輸入您的姓名" />
+          </div>
+
+          <div class="form-row">
+            <label for="f-id">學號：</label>
+            <input type="text" id="f-id" required pattern="[A-Za-z0-9]{6,10}" placeholder="例如：N1156700" />
+          </div>
+
+          <div class=" form-row">
+            <label for="f-phone">手機：</label>
+            <input type="tel" id="f-phone" required pattern="09[0-9]{8}" placeholder="例如：0912345678" />
+          </div>
+
+          <div class="form-row">
+            <label for="f-email">Email：</label>
+            <input type="email" id="f-email" required placeholder="example@ntub.edu.tw" />
+          </div>
+
+          <div class="form-row">
+            <label for="f-date">登記日期：</label>
+            <input type="date" id="f-date" required />
+          </div>
+
+          <div class="form-row">
+            <label for="f-slot">預約時段：</label>
+            <select id="f-slot">
+              <option value="上午時段 (08:00~12:00)">上午時段 (08:00~12:00)</option>
+              <option value="下午時段 (13:00~17:00)">下午時段 (13:00~17:00)</option>
+              <option value="晚間時段 (18:00~22:00)" selected>晚間時段 (18:00~22:00)</option>
+            </select>
+          </div>
+
+          <div class="check-row">
+            <label>
+              <input type="checkbox" required /> 本人為本校教職員生，入場時將出示有效證件
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button type="reset">重設</button>
+            <button type="submit" class="submit-btn">送出登記</button>
+          </div>
+        </form>
+
+        <div class="result-msg" id="result-msg"></div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+  </div>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/page06.js"></script>
+</body>
+
+</html>
