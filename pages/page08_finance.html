@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外幣換匯即時試算機</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/page08.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div id="header" data-title="外幣換匯即時試算機 (finance)"></div>
+
+    <!--即時換匯card-->
+    <div class="calc-box">
+      <div class="calc-title">即時雙向匯率換算</div>
+      <div class="calc-row">
+        <div class="calc-col">
+          <label for="amount-in">輸入金額</label>
+          <input type="number" id="amount-in" value="1000" oninput="convertMoney()" />
+          <select id="from-cur" onchange="convertMoney()">
+            <option value="TWD" selected>TWD 新台幣</option>
+            <option value="USD">USD 美元</option>
+            <option value="JPY">JPY 日圓</option>
+            <option value="EUR">EUR 歐元</option>
+            <option value="KRW">KRW 韓元</option>
+            <option value="GBP">GBP 英鎊</option>
+            <option value="HKD">HKD 港幣</option>
+          </select>
+        </div>
+
+        <button class="swap-btn" onclick="swapCurrency()" title="交換幣別">⇄</button>
+
+        <div class="calc-col">
+          <label for="amount-out">換算結果</label>
+          <input type="text" id="amount-out" readonly />
+          <select id="to-cur" onchange="convertMoney()">
+            <option value="TWD">TWD 新台幣</option>
+            <option value="USD">USD 美元</option>
+            <option value="JPY" selected>JPY 日圓</option>
+            <option value="EUR">EUR 歐元</option>
+            <option value="KRW">KRW 韓元</option>
+            <option value="GBP">GBP 英鎊</option>
+            <option value="HKD">HKD 港幣</option>
+          </select>
+        </div>
+      </div>
+      <div class="rate-info" id="rate-info"></div>
+    </div>
+
+    <!--常見外幣參考匯率-->
+    <table class="rate-table">
+      <tr>
+        <th>外幣幣別</th>
+        <th>對台幣參考匯率</th>
+        <th>外幣幣別</th>
+        <th>對台幣參考匯率</th>
+      </tr>
+      <tr>
+        <td>USD 美元</td>
+        <td>32.10</td>
+        <td>JPY 日圓</td>
+        <td>0.206</td>
+      </tr>
+      <tr>
+        <td>EUR 歐元</td>
+        <td>34.80</td>
+        <td>KRW 韓元</td>
+        <td>0.024</td>
+      </tr>
+      <tr>
+        <td>GBP 英鎊</td>
+        <td>40.50</td>
+        <td>HKD 港幣</td>
+        <td>4.12</td>
+      </tr>
+    </table>
+
+    <div id="footer"></div>
+  </div>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/page08.js"></script>
+</body>
+
+</html>
