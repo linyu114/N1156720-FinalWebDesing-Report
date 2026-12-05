@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>復古語音井字棋</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/page10.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div id="header" data-title="復古語音井字棋 (game)"></div>
+
+    <p class="edit-tip">點擊計分板上的玩家名稱可自訂名字</p>
+
+    <!--計分板（點擊玩家名稱可編輯）-->
+    <div class="score-board">
+      <div class="score-item">
+        <div class="player-edit">
+          <span id="label-x" class="player-label" onclick="startEdit('X')" title="點擊編輯玩家名稱">叉叉 (X)</span>
+          <input type="text" id="input-x" class="name-input" maxlength="10" onblur="finishEdit('X')" onkeydown="checkEditKey(event, 'X')" />
+        </div>
+        <div class="score-num" id="score-x">0</div>
+      </div>
+      <div class="score-item">
+        <div>平手</div>
+        <div class="score-num" id="score-draw">0</div>
+      </div>
+      <div class="score-item">
+        <div class="player-edit">
+          <span id="label-o" class="player-label" onclick="startEdit('O')" title="點擊編輯玩家名稱">圈圈 (O)</span>
+          <input type="text" id="input-o" class="name-input" maxlength="10" onblur="finishEdit('O')" onkeydown="checkEditKey(event, 'O')" />
+        </div>
+        <div class="score-num" id="score-o">0</div>
+      </div>
+    </div>
+
+    <div class="status-bar" id="status-bar">目前輪到：叉叉 (X)</div>
+
+    <!--音效開關與音量條-->
+    <div class="voice-bar">
+      <label>
+        <input type="checkbox" id="voice-toggle" checked /> 開啟語音播報與復古音效
+      </label>
+      <div class="vol-wrap">
+        音量：<input type="range" id="game-volume" min="0" max="1" step="0.05" value="0.8" oninput="updateVolumeText()" />
+        <span id="vol-text">80%</span>
+      </div>
+    </div>
+
+    <!--3x3-->
+    <div class="board">
+      <div class="cell" onclick="playCell(0)"></div>
+      <div class="cell" onclick="playCell(1)"></div>
+      <div class="cell" onclick="playCell(2)"></div>
+      <div class="cell" onclick="playCell(3)"></div>
+      <div class="cell" onclick="playCell(4)"></div>
+      <div class="cell" onclick="playCell(5)"></div>
+      <div class="cell" onclick="playCell(6)"></div>
+      <div class="cell" onclick="playCell(7)"></div>
+      <div class="cell" onclick="playCell(8)"></div>
+    </div>
+
+    <div class="game-btns">
+      <button onclick="restartRound()">再來一局</button>
+      <button class="reset-all" onclick="resetAllScore()">歸零計分</button>
+      <button class="reset-all" onclick="resetNames()">重設名稱</button>
+    </div>
+
+    <div id="footer"></div>
+  </div>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/page10.js"></script>
+</body>
+
+</html>
