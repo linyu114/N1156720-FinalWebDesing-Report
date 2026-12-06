@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北商周邊美食一覽</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/page11.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div id="header" data-title="北商周邊美食一覽 (food)"></div>
+
+    <!--篩選標籤-->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="filterFood('all', this)">全部</button>
+      <button class="tab-btn" onclick="filterFood('meal', this)">飯麵正餐</button>
+      <button class="tab-btn" onclick="filterFood('brunch', this)">早午餐/輕食</button>
+      <button class="tab-btn" onclick="filterFood('drink', this)">飲料/點心</button>
+    </div>
+
+    <p class="food-tip">善導寺 / 濟南路 / 青島東路周邊精選店家，點選分類篩選，點擊任一美食可查看地圖位置</p>
+
+    <!--food-->
+    <div class="food-grid">
+      <div class="food-card" data-cat="meal" onclick="openFoodMap('巧之味手工水餃', '台北市中正區濟南路二段 6 號（濟南路步行 4 分鐘）', '巧之味手工水餃 台北市中正區濟南路二段6號')">
+        <img src="../images/page11/food1.jpg" alt="巧之味手工水餃" />
+        <div class="food-name">巧之味手工水餃</div>
+        <div class="food-info">招牌干貝水餃・濟南路步行 4 分鐘</div>
+        <div class="food-price">$80 ~ $150</div>
+      </div>
+
+      <div class="food-card" data-cat="brunch" onclick="openFoodMap('阜杭豆漿', '台北市中正區忠孝東路一段 108 號 2 樓（華山市場步行 5 分鐘）', '阜杭豆漿 華山市場')">
+        <img src="../images/page11/food2.jpg" alt="阜杭豆漿" />
+        <div class="food-name">阜杭豆漿</div>
+        <div class="food-info">厚餅夾蛋油條・華山市場步行 5 分鐘</div>
+        <div class="food-price">$60 ~ $120</div>
+      </div>
+
+      <div class="food-card" data-cat="meal" onclick="openFoodMap('濟南鮮湯包', '台北市中正區濟南路三段 20 號（濟南路步行 6 分鐘）', '濟南鮮湯包 台北市大安區濟南路三段20號')">
+        <img src="../images/page11/food3.jpg" alt="濟南鮮湯包" />
+        <div class="food-name">濟南鮮湯包</div>
+        <div class="food-info">現蒸小籠湯包・濟南路步行 6 分鐘</div>
+        <div class="food-price">$150 ~ $250</div>
+      </div>
+
+      <div class="food-card" data-cat="brunch" onclick="openFoodMap('青島豆漿店', '台北市中正區杭州南路一段 139-3 號（青島東路步行 3 分鐘）', '青島豆漿店 杭州南路一段')">
+        <img src="../images/page11/food4.jpg" alt="青島豆漿店" />
+        <div class="food-name">青島豆漿店</div>
+        <div class="food-info">炭烤燒餅肉餅・青島東路步行 3 分鐘</div>
+        <div class="food-price">$50 ~ $100</div>
+      </div>
+
+      <div class="food-card" data-cat="meal" onclick="openFoodMap('華山周邊便當簡餐', '台北市中正區忠孝東路一段・善導寺捷運站周邊（步行 5 分鐘）', '善導寺捷運站 美食')">
+        <img src="../images/page11/food5.jpg" alt="華山周邊簡餐" />
+        <div class="food-name">華山周邊便當簡餐</div>
+        <div class="food-info">下課快速飽餐・善導寺步行 5 分鐘</div>
+        <div class="food-price">$100 ~ $150</div>
+      </div>
+
+      <div class="food-card" data-cat="drink" onclick="openFoodMap('周邊手搖飲 / 甜點', '台北市中正區濟南路一段 321 號・北商校門周邊（步行 2 分鐘）', '國立臺北商業大學 濟南路一段321號')">
+        <img src="../images/page11/food6.jpg" alt="北商周邊手搖飲" />
+        <div class="food-name">周邊手搖飲 / 甜點</div>
+        <div class="food-info">上課提神必備・校門步行 2 分鐘</div>
+        <div class="food-price">$45 ~ $80</div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+  </div>
+
+  <!--美食地圖彈窗（原生 iframe 嵌入 Google Maps，無需外部套件）-->
+  <div class="map-modal" id="map-modal" onclick="closeFoodMap()">
+    <div class="map-dialog" onclick="event.stopPropagation()">
+      <div class="map-header">
+        <span id="map-title"></span>
+        <button class="map-close" onclick="closeFoodMap()">× 關閉</button>
+      </div>
+      <div class="map-addr-row">
+        <span id="map-addr"></span>
+        <a id="map-link" href="#" target="_blank">在 Google 地圖開啟</a>
+      </div>
+      <div class="map-frame-wrap">
+        <div class="map-loading" id="map-loading">地圖載入中，請稍候...</div>
+        <iframe id="map-frame" class="map-frame" onload="hideMapLoading()" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/page11.js"></script>
+</body>
+
+</html>

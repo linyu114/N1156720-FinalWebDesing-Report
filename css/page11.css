@@ -1,0 +1,190 @@
+.tab-bar {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  padding: 8px 18px;
+  margin: 0 5px;
+  font-size: 14px;
+  border: 1px solid #888;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: #eef5fc;
+}
+
+.tab-btn.active {
+  background-color: #2c3e50;
+  color: #fff;
+  border-color: #2c3e50;
+  font-weight: bold;
+}
+
+.food-tip {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.food-card {
+  border: 1px solid #ccc;
+  background-color: #fff;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.food-card:hover {
+  border-color: #2c3e50;
+  background-color: #f9fbfd;
+}
+
+.food-card.hide {
+  display: none;
+}
+
+.food-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  margin-bottom: 8px;
+}
+
+.food-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 4px;
+}
+
+.food-info {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.food-price {
+  font-size: 14px;
+  font-weight: bold;
+  color: #c0392b;
+}
+
+/* 美食地圖彈窗 */
+.map-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.map-modal.open {
+  display: flex;
+}
+
+.map-dialog {
+  width: 680px;
+  max-width: 92%;
+  background-color: #fff;
+  border: 1px solid #bbb;
+  padding: 16px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.map-close {
+  padding: 4px 10px;
+  font-size: 13px;
+  border: 1px solid #888;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.map-close:hover {
+  background-color: #eee;
+}
+
+.map-addr-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.map-addr-row a {
+  color: #1a5276;
+  text-decoration: underline;
+}
+
+.map-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border: 1px solid #ccc;
+  background-color: #f4f6f8;
+}
+
+.map-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f4f6f8;
+  color: #555;
+  font-size: 15px;
+  z-index: 2;
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tab-btn {
+    margin: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+}
