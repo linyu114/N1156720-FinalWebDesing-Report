@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作者簡介與專案統計</title>
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/page12.css" />
+</head>
+
+<body>
+  <div class="container">
+    <div id="header" data-title="作者簡介與專案統計"></div>
+
+    <!--左側個人資訊+右側統計-->
+    <div class="resume-layout">
+      <div class="profile-box">
+        <img src="../images/page12/avatar.jpg" alt="作者頭像" class="avatar-img" />
+        <div class="profile-name">林郁軒</div>
+        <div class="profile-class">進二技資管一甲</div>
+        <div class="profile-info">
+          <div><b>學號：</b>N1156720</div>
+          <div><b>製作方式：</b>個人獨立完成</div>
+          <div><b>總頁數：</b>12 頁獨立主題</div>
+          <div>
+            <b>GitHub：</b>
+            <a href="https://github.com/linyu114/N1156720-FinalWebDesing-Report" target="_blank">專案倉庫連結</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <!--專案語言使用比例（圓餅圖）-->
+        <div class="panel-box">
+          <div class="panel-title">專案語言使用度（依 GitHub 統計）</div>
+          <div class="panel-body">
+            <div class="pie-wrap">
+              <div class="pie-chart" id="pie-chart" onmousemove="onPieMove(event)" onmouseleave="onPieLeave()"></div>
+              <div class="pie-legend" id="pie-legend"></div>
+            </div>
+            <div class="pie-tooltip" id="pie-tooltip"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+  </div>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/page12.js"></script>
+</body>
+
+</html>
