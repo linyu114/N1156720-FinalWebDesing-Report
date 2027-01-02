@@ -1,4 +1,3 @@
-/* 首頁原生圖片輪播 */
 var now = 0;
 
 function show(n) {
