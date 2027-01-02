@@ -1,11 +1,13 @@
 /* Page 12 GitHub 語言佔比圓餅圖動畫與互動 */
 
-/* 專案語言佔比（依實際程式碼統計，推上 GitHub 後可直接微調數值） */
+/* 專案語言佔比（依 GitHub 倉庫 Languages 實際統計） */
 var langStats = [
-  { name: "HTML", pct: 43.7, color: "#e34c26" },
-  { name: "JavaScript", pct: 30.1, color: "#f1c40f" },
-  { name: "CSS", pct: 20.7, color: "#2965f1" },
-  { name: "Python", pct: 5.5, color: "#3572a5" }
+  { name: "HTML", pct: 41.2, color: "#e34c26" },
+  { name: "JavaScript", pct: 30.8, color: "#f1e05a" },
+  { name: "CSS", pct: 20.1, color: "#663399" },
+  { name: "Python", pct: 5.3, color: "#3572a5" },
+  { name: "Batchfile", pct: 1.3, color: "#c1f12e" },
+  { name: "Shell", pct: 1.3, color: "#89e051" }
 ];
 
 /* 使用純 CSS conic-gradient 繪製圓餅圖（支援進場展開與滑鼠高亮） */
